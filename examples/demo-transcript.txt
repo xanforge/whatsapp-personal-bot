@@ -1,0 +1,140 @@
+You: /help
+Bot: *Personal Bot* — commands:
+• spent 500 transport / income 50000 salary
+• balance — money summary
+• saved 250 / goal — $6k by Mar 2027 tracker + weekly pace
+• remind me tomorrow 9am <text> / reminders
+• save bar <lyrics> / bars
+• log trade XAUUSD SNRC1 A win 3R / trades
+• applied <name> / pipeline / status <name> | <status>
+• habit <name> / habits
+• daily summary
+• /help · /admin (owner only)
+You: income 50000 salary
+Bot: Logged income 50,000 — salary.
+You: spent 500 transport
+Bot: Logged expense 500 — transport.
+You: spent 2000 food
+Bot: Logged expense 2,000 — food.
+You: balance
+Bot: Income 50,000 · Expenses 2,500 · Net 47,500
+Top spend: food 2,000, transport 500
+You: saved 250
+Bot: Goal: $250 / $6,000 (4.2%). $5,750 left, 110 days — save ~$365.91/week.
+You: goal
+Bot: Goal: $250 / $6,000 (4.2%) by 31 Mar 2027. $5,750 left, 110 days — pace ~$365.91/week.
+You: remind me tomorrow 9am send Peng WhatsApp pitch
+Bot: Reminder set for Sat 12 Dec 09:00: send Peng WhatsApp pitch
+You: reminders
+Bot: #1 2026-12-12T09:00 — send Peng WhatsApp pitch
+You: save bar Cause I feel like Bruce when I go batshit, I'm fantastic
+Bot: Bar saved to vault 🎤 (1 total)
+You: bars
+Bot: • Cause I feel like Bruce when I go batshit, I'm fantastic
+You: log trade XAUUSD SNRC1 A win 3R
+Bot: Trade logged: XAUUSD SNRC1 grade A win +3.0R
+You: log trade GER40 QM B loss 1R
+Bot: Trade logged: GER40 QM grade B loss -1.0R
+You: trades
+Bot: Trades 2 · Win rate 50% · Total +2.0R · Expectancy +1.00R
+QM: n=1 -1.0R
+SNRC1: n=1 +3.0R
+You: applied Heinrich Logistics
+Bot: Pipeline: Heinrich Logistics — applied.
+You: status Heinrich Logistics | awaiting reply
+Bot: Pipeline: Heinrich Logistics — awaiting reply.
+You: pipeline
+Bot: • Heinrich Logistics — awaiting reply
+You: habit outreach
+Bot: Habit 'outreach' checked in ✅ (1 days total)
+You: habits
+Bot: • outreach: 1 days
+You: daily summary
+Bot: Daily summary — Goal $250/$6,000 (4.2%, pace $365.91/wk) · Reminders due soon: 1 · Pipeline: 1 · Bars in vault: 1
+Income 50,000 · Expenses 2,500 · Net 47,500
+Top spend: food 2,000, transport 500
+
+--- Admin privileges demo (fictional numbers/PIN) ---
+Stranger: balance
+Bot: 🔒 Private bot — personal commands are owner-only. Send /help or about.
+Stranger: /stats
+Bot: Admin only 👑 That command is reserved for the bot owner.
+Admin: /admin
+Bot: *Admin menu* 👑
+• /admin — this menu
+• /stats — users, messages, record counts
+• /users — list known/allowed users (masked)
+• /allow <number> · /revoke <number> — grant/remove bot access (shared data!)
+• /config — view · /config set goal_target 6000 · goal_deadline 2027-03-31 · currency $
+• /export — CSV-style summary of all records
+• /backup — database info + how to back up
+• /killswitch on|off|status — pause replies to everyone except admin
+• /broadcast <msg> — to allowed users only, asks to confirm first
+• /reset — wipe personal data (confirm phrase + PIN if set)
+• /audit — recent admin actions
+Sensitive commands take pin=<PIN> when ADMIN_PIN is set. All admin actions are audit-logged.
+Admin: /allow +2347000000002 pin=1234
+Bot: Allowed 2347****002 ✅ They can now use bot commands. Note: data is shared single-owner data — only allow people you trust.
+Allowed: goal
+Bot: Goal: $250 / $6,000 (4.2%) by 31 Mar 2027. $5,750 left, 110 days — pace ~$365.91/week.
+Admin: /stats
+Bot: *Stats* 📊
+Users seen: 3 (allowed 1) · Messages: 6
+Money 3 · Reminders 1 · Bars 1 · Trades 2 · Pipeline 1 · Habits 1
+Audit entries: 2 · Killswitch: off
+Admin: /users
+Bot: • 2347****999 — guest · 2 msgs · last 2026-12-11T19:52:10
+• 2347****001 — admin · 4 msgs · last 2026-12-11T19:52:10
+• 2347****002 — allowed · 1 msgs · last 2026-12-11T19:52:10
+Admin: /config set goal_target 6000 pin=1234
+Bot: Config updated: goal_target = 6000 ✅
+Admin: /config
+Bot: *Config*
+goal_target = 6,000
+goal_deadline = 2027-03-31
+currency = $
+killswitch = off
+Set with: /config set <key> <value>
+Admin: /broadcast Sprint update: first gig by 20 Dec!
+Bot: Broadcast to 1 allowed user(s) only:
+"Sprint update: first gig by 20 Dec!"
+Reply /broadcast confirm pin=<PIN> within 10 minutes to send, or /broadcast cancel.
+⚠️ Outside the 24-hour window WhatsApp requires approved templates.
+Admin: /broadcast confirm pin=1234
+Bot: Broadcast queued to 1 allowed user(s) 📣
+⚠️ WhatsApp Cloud API: free-form messages only reach users inside the 24-hour customer-service window; outside it you must use an approved template message.
+Admin: /killswitch on pin=1234
+Bot: Killswitch ON 🛑 Bot replies paused for everyone except admin. /killswitch off to resume.
+Stranger: /help
+Bot: (no reply - killswitch)
+Admin: /killswitch off pin=1234
+Bot: Killswitch off ✅ Bot replies resumed.
+Admin: /export
+Bot: *Export summary* (full CSVs via CLI: ./run.sh export)
+money,3
+reminders,1
+bars,1
+trades,2
+pipeline,1
+habits,1
+users,3
+audit_log,6
+outbox,1
+income_total,50000.00
+expense_total,2500.00
+goal_saved,250.00
+goal_pct,4.2
+Admin: /backup
+Bot: *Backup*
+Database: in-memory (simulation) (0 bytes)
+Back up by copying that SQLite file somewhere safe (it contains ALL personal data — treat it like a password). Restore = put the file back and restart. CSV export: ./run.sh export
+Admin: /audit
+Bot: 2026-12-11T19:52:10 2347****001 export: summary
+2026-12-11T19:52:10 2347****001 killswitch: off
+2026-12-11T19:52:10 2347****001 killswitch: on
+2026-12-11T19:52:10 2347****001 broadcast: to 1 allowed users
+2026-12-11T19:52:10 2347****001 config_set: goal_target=6000
+2026-12-11T19:52:10 2347****001 allow: 2347****002
+2026-12-11T19:52:10 2347****999 admin_denied: /stats
+Admin: /revoke +2347000000002 pin=1234
+Bot: Revoked 2347****002. They now get /help + about only.

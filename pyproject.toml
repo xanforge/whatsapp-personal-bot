@@ -1,0 +1,14 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="whatsapp-personal-bot"
+version="0.2.0"
+description="Personal WhatsApp bot proof: expenses, $6k goal, reminders, bars vault, SEV journal, pipeline. Cloud-API-ready + local simulation."
+requires-python=">=3.10"
+license={text="MIT"}
+authors=[{name="Godbless Niboro"}]
+[project.scripts]
+whatsapp-personal-bot="whatsapp_personal_bot.cli:main"
+[tool.setuptools.packages.find]
+where=["src"]

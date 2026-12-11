@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+dist/
+*.sqlite3
+exports/
+.env
