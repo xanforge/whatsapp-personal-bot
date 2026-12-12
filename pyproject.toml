@@ -7,7 +7,7 @@ version="0.2.0"
 description="Personal WhatsApp bot proof: expenses, $6k goal, reminders, bars vault, SEV journal, pipeline. Cloud-API-ready + local simulation."
 requires-python=">=3.10"
 license={text="MIT"}
-authors=[{name="Godbless Niboro"}]
+authors=[{name="Blxkhearted Xvn"}]
 [project.scripts]
 whatsapp-personal-bot="whatsapp_personal_bot.cli:main"
 [tool.setuptools.packages.find]

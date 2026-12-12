@@ -1,6 +1,6 @@
 # WhatsApp Personal Bot — proof of concept
 
-A personal WhatsApp assistant for **Blxkhearted Xvn / Godbless Niboro (XanForge)**:
+A personal WhatsApp assistant for **Blxkhearted Xvn (XanForge)**:
 expenses, $6k goal tracking, reminders, rap-bars vault, SEV trade journal,
 job/freelance pipeline and habits — controlled by plain WhatsApp-style messages.
 Built phone-first as portfolio proof before any business/client bot.
@@ -124,4 +124,4 @@ digest template, then a business edition (catalogue/orders/appointments).
 Built by XanForge — Telegram/WhatsApp bots & workflow automation.
 Pilot builds $150–$250 · xandamaestro@gmail.com · +2347037950212 · github.com/xanforge
 
-MIT © 2026 Godbless Niboro
+MIT © 2026 Blxkhearted Xvn
